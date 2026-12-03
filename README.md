@@ -14,7 +14,7 @@ careers APIs (Greenhouse/Lever/Ashby) ┘                                       
 
 ![Dashboard with sample data](docs/dashboard.png)
 
-*Sample data.*
+*Screenshot uses sample data.*
 
 ## Setup on your Mac (≈20 min)
 
