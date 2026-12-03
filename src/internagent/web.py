@@ -7,6 +7,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import re
 import secrets
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,12 +20,15 @@ GATES = {"grad_year": "Graduation year", "degree": "Degree", "location": "Locati
 MARKS = {"eligible": ("ok", "✓"), "unknown": ("warn", "?"), "ineligible": ("bad", "✕")}
 SCORES = {"role": "Role fit", "skills": "Skills match", "learning": "Learning value", "experience": "Experience",
           "location": "Location", "stipend": "Stipend", "duration_type": "Duration and type", "credibility": "Credibility"}
-TABS = {"inbox": "To review", "shortlist": "Shortlist", "applied": "Applied", "out": "Ruled out"}
+TABS = {"inbox": "To review", "shortlist": "Shortlist", "applied": "Applied", "other": "Other internships", "out": "Ruled out"}
 EMPTY = {"inbox": "Nothing waiting. Run agent run to look for new listings.",
          "shortlist": "Shortlist a job to keep it here.",
          "applied": "Jobs you mark as applied show up here.",
+         "other": "No other internships found.",
          "out": "Nothing has been ruled out."}
 EVENTS = {"shortlisted", "applied", "skip", "reset"}
+INTERN = re.compile(r"\bintern(ship)?\b", re.I)
+INDIA = re.compile(r"india|bengaluru|bangalore|hyderabad|gurugram|gurgaon|pune|mumbai|noida|delhi|chennai", re.I)
 
 STYLE = """
 :root{--bg:#f5f6f8;--panel:#fff;--ink:#14171f;--mute:#5f6676;--line:#e3e6ec;--accent:#3448c5;--soft:#eef0fc;
@@ -109,20 +113,34 @@ def tab_for(eligibility: str, event: str | None) -> str:
         return "applied"
     if event in ("skip", "rejected", "withdrawn"):
         return "out"
+    if eligibility is None:
+        return "other"
     return "out" if eligibility == "ineligible" else "inbox"
 
 
 def load_jobs(db: DB) -> list[dict]:
-    rows = db.q("""SELECT j.job_id, j.company, j.title, j.location, j.canonical_url url, a.score, a.eligibility, a.body_json,
+    """Assessed jobs, plus India internships the quick filter set aside (no score, no checks)."""
+    rows = db.q("""SELECT j.job_id, j.company, j.title, j.location, j.canonical_url url, j.status, a.score, a.eligibility, a.body_json,
                           (SELECT event FROM application_events WHERE job_id=j.job_id ORDER BY id DESC LIMIT 1) event
-                   FROM jobs j JOIN assessments a ON a.id = (SELECT MAX(id) FROM assessments WHERE job_id=j.job_id)
-                   ORDER BY a.score DESC""")
-    return [{**dict(r), "body": json.loads(r["body_json"] or "{}"), "tab": tab_for(r["eligibility"], r["event"])}
-            for r in rows]
+                   FROM jobs j LEFT JOIN assessments a ON a.id = (SELECT MAX(id) FROM assessments WHERE job_id=j.job_id)
+                   WHERE a.id IS NOT NULL OR (j.status='filtered' AND lower(j.title) LIKE '%intern%')
+                   ORDER BY a.score DESC, j.company, j.title""")
+    jobs = []
+    for r in rows:
+        if r["score"] is None and not (INTERN.search(r["title"] or "") and INDIA.search(r["location"] or "")):
+            continue
+        jobs.append({**dict(r), "body": json.loads(r["body_json"] or "{}"), "tab": tab_for(r["eligibility"], r["event"])})
+    return jobs
+
+
+def _score(job: dict) -> str:
+    return "–" if job["score"] is None else f'{job["score"]:.0f}'
 
 
 def verdict(job: dict) -> tuple[str, str, str]:
     gates = job["body"].get("gates", [])
+    if job["eligibility"] is None:
+        return "warn", "Not assessed", "The quick filter set this one aside, so no eligibility checks were run."
     if job["eligibility"] == "ineligible":
         reasons = [str(g.get("reason", "")) for g in gates if g.get("status") == "ineligible"]
         return "bad", "Not eligible", "; ".join(reasons) or "A requirement rules this one out."
@@ -145,12 +163,14 @@ def _row(job: dict) -> str:
     search = f'{job["title"] or ""} {job["company"] or ""} {job["location"] or ""}'.lower()
     return (f'<button type="button" class="row" data-id="{escape(job["job_id"])}" data-tab="{job["tab"]}" '
             f'data-where="{_place(job["location"] or "")}" data-search="{escape(search)}">'
-            f'<span class="num">{job["score"]:.0f}</span><span class="txt"><strong>{escape(job["title"] or "")}</strong>'
+            f'<span class="num">{_score(job)}</span><span class="txt"><strong>{escape(job["title"] or "")}</strong>'
             f'<span class="mute">{escape(job["company"] or "")} · {escape(job["location"] or "")}</span></span>'
             f'<span class="dot {tone}" role="img" aria-label="{label}" title="{label}"></span></button>')
 
 
 def _button(job: dict, event: str, label: str, token: str) -> str:
+    if not token:  # a static page has nowhere to save to
+        return ""
     return (f'<form method="post" action="/mark"><input type="hidden" name="token" value="{token}">'
             f'<input type="hidden" name="job_id" value="{escape(job["job_id"])}">'
             f'<input type="hidden" name="tab" value="{job["tab"]}">'
@@ -185,7 +205,7 @@ def _detail(job: dict, token: str) -> str:
         bars += (f'<div class="bar"><span>{name}</span><progress max="100" value="{pct}" aria-label="{name}"></progress>'
                  f'<span>{pct}%</span></div>')
     out = (f'<article id="job-{escape(job["job_id"])}" hidden><h2>{escape(job["title"] or "")}</h2>'
-           f'<div class="mute">{escape(job["company"] or "")} · {escape(job["location"] or "")} · score {job["score"]:.0f}/100</div>'
+           f'<div class="mute">{escape(job["company"] or "")} · {escape(job["location"] or "")} {"" if job["score"] is None else f" · score {_score(job)}/100"}</div>'
            f'<div class="verdict {tone}"><strong class="{tone}">{headline}</strong><div>{escape(reason)}</div></div>'
            f'<div class="actions">{actions}</div>')
     if checks:
@@ -201,7 +221,7 @@ def _detail(job: dict, token: str) -> str:
     return out + "</article>"
 
 
-def render(db: DB, token: str = "") -> str:
+def render(db: DB, token: str = "", note: str = "Know whether an internship is worth applying to") -> str:
     jobs = load_jobs(db)
     total = db.q("SELECT COUNT(*) c FROM jobs")[0]["c"]
     tabs = "".join(f'<button type="button" role="tab" data-tab="{key}" data-empty="{escape(EMPTY[key])}">{label}'
@@ -209,8 +229,8 @@ def render(db: DB, token: str = "") -> str:
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>internagent</title>'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<style>{STYLE}</style></head><body><header><div class="top"><h1>internagent</h1>'
-            '<span class="mute">Know whether an internship is worth applying to</span>'
-            f'<span class="mute count">{total:,} listings seen · {len(jobs):,} assessed</span></div>'
+            f'<span class="mute">{escape(note)}</span>'
+            f'<span class="mute count">{total:,} listings seen · {sum(j["score"] is not None for j in jobs):,} assessed</span></div>'
             f'<nav role="tablist">{tabs}</nav></header><main><aside><div class="filters">'
             '<input id="q" type="search" placeholder="Search role or company" aria-label="Search role or company">'
             '<select id="where" aria-label="Location"><option value="">Anywhere</option><option value="bengaluru">Bengaluru</option>'

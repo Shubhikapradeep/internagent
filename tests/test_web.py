@@ -46,3 +46,13 @@ def test_marking_needs_the_page_token(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_unassessed_india_internships_are_listed_without_a_score(tmp_path):
+    db = make_db(tmp_path)
+    for job_id, title, place in (("c", "Content Intern", "Bengaluru, India"), ("d", "Internal Auditor", "Bengaluru, India"),
+                                 ("e", "Finance Intern", "New York")):
+        db.x("INSERT INTO jobs (job_id, company, title, location, status) VALUES (?,?,?,?,?)", (job_id, "Acme", title, place, "filtered"))
+    assert tabs(db) == {"a": "inbox", "b": "out", "c": "other"}
+    assert "Not assessed" in web.render(db)
+    assert 'action="/mark"' not in web.render(db)

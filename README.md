@@ -10,6 +10,8 @@ careers APIs (Greenhouse/Lever/Ashby) ┘                                       
 
 ## Dashboard
 
+**[Live demo](https://shubhikapradeep.github.io/internagent/)** (read-only, made-up listings)
+
 `agent web` opens a local page at http://localhost:8765 to review each assessed job, see why it passed or failed, and track what you shortlisted or applied to.
 
 ![Dashboard with sample data](docs/dashboard.png)
