@@ -8,6 +8,14 @@ inbox/*.txt  (URL + pasted JD) ──┼─► dedup ─► prefilter ─► P1 
 careers APIs (Greenhouse/Lever/Ashby) ┘                                                                                    └─► agent prepare ─► P4 letter + P5 verify ─► you submit
 ```
 
+## Dashboard
+
+`agent web` opens a local, read-only page at http://localhost:8765 showing each assessed job and why it passed or failed.
+
+![Dashboard with sample data](docs/dashboard.png)
+
+*Sample data.*
+
 ## Setup on your Mac (≈20 min)
 
 ```bash

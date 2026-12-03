@@ -11,7 +11,7 @@ from rich.console import Console
 from rich.table import Table
 
 from . import config as C
-from . import pipeline, prepare, sheets
+from . import pipeline, prepare, sheets, web
 from .db import DB
 from .dedup import upsert
 from .ingest import email_alerts, paste
@@ -193,6 +193,12 @@ def funnel():
     for r in db.q("SELECT event, COUNT(DISTINCT job_id) c FROM application_events GROUP BY event"):
         con.print(f"event {r['event']:10} {r['c']}")
     con.print(f"month spend ${db.month_cost():.2f}")
+
+
+@app.command("web")
+def web_cmd(port: int = 8765):
+    """Local read-only dashboard of assessed jobs."""
+    web.serve(C.load().db_path, port)
 
 
 @app.command("sheet-inspect")
