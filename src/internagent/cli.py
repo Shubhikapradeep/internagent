@@ -197,7 +197,7 @@ def funnel():
 
 @app.command("web")
 def web_cmd(port: int = 8765):
-    """Local read-only dashboard of assessed jobs."""
+    """Local dashboard: review assessed jobs and track which you shortlisted or applied to."""
     web.serve(C.load().db_path, port)
 
 

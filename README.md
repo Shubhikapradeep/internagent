@@ -10,7 +10,7 @@ careers APIs (Greenhouse/Lever/Ashby) ┘                                       
 
 ## Dashboard
 
-`agent web` opens a local, read-only page at http://localhost:8765 showing each assessed job and why it passed or failed.
+`agent web` opens a local page at http://localhost:8765 to review each assessed job, see why it passed or failed, and track what you shortlisted or applied to.
 
 ![Dashboard with sample data](docs/dashboard.png)
 
