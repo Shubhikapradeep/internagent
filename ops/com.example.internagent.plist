@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Runs `agent run` at 09:00 and 21:00. launchd runs a missed job when the Mac wakes.
+     Install: edit the two paths below, then
+       cp ops/com.example.internagent.plist ~/Library/LaunchAgents/
+       launchctl load ~/Library/LaunchAgents/com.example.internagent.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.internagent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string><string>-lc</string>
+    <string>cd ~/Projects/internagent &amp;&amp; source .venv/bin/activate &amp;&amp; { [ ! -f ~/.internagent/env ] || source ~/.internagent/env; } &amp;&amp; agent run</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/tmp/internagent.log</string>
+  <key>StandardErrorPath</key><string>/tmp/internagent.err</string>
+</dict>
+</plist>

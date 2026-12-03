@@ -1,0 +1,29 @@
+# Maps agent fields -> YOUR Sheet's column headers. Generate a draft with `agent sheet-inspect`.
+# user_owned columns are READ (to pull your status edits) and NEVER written.
+# system columns are written by the agent; missing ones are appended to the right of your last column.
+
+key_column: "Agent Job ID"         # hidden-able column the agent uses to upsert rows
+
+user_owned:
+  status: "Status"                 # e.g. Shortlist / Applied / Interview / Rejected / Offer / Skip
+  notes: "Notes"
+  applied_on: "Applied On"
+
+system:
+  company: "Company"
+  title: "Role"
+  location: "Location"
+  stipend: "Stipend"
+  deadline: "Deadline"
+  url: "Link"
+  source: "Source"
+  score: "AI Score"
+  priority: "AI Priority"
+  eligibility: "Eligibility"
+  strengths: "Strong Skills"
+  gaps: "Missing Skills"
+  red_flags: "Red Flags"
+  why_apply: "Why Apply"
+  resume: "Resume"
+  next_action: "Next Action"
+  first_seen: "First Seen"

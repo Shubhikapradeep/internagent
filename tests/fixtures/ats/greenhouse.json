@@ -1,0 +1,7 @@
+{"jobs": [
+  {"id": 111, "title": "Software Engineer Intern, Applied AI", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/111?gh_src=abc",
+   "location": {"name": "Bengaluru, India"}, "updated_at": "2026-11-01T10:00:00Z",
+   "content": "&lt;p&gt;Work on LLM evaluation tooling.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Strong Python&lt;/li&gt;&lt;/ul&gt;"},
+  {"id": 112, "title": "Staff Research Engineer", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/112",
+   "location": {"name": "San Francisco, CA"}, "updated_at": "2026-11-01T10:00:00Z", "content": "&lt;p&gt;Senior role.&lt;/p&gt;"}
+]}

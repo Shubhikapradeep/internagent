@@ -1,0 +1,6 @@
+[
+  {"id": "aaa-1", "text": "Machine Learning Intern", "hostedUrl": "https://jobs.lever.co/acme/aaa-1",
+   "categories": {"location": "Remote - India", "commitment": "Intern", "team": "AI"},
+   "descriptionPlain": "Build agents for customer support.", "additionalPlain": "PPO for strong performers.",
+   "lists": [{"text": "Requirements", "content": "<li>Python</li><li>PyTorch</li>"}], "createdAt": 1730000000000}
+]

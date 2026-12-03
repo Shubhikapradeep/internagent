@@ -1,0 +1,79 @@
+# Your evidence profile. The ONLY source of truth for claims about you.
+# Tiers: demonstrated (1.0) = used in a shipped project/role; coursework (0.6); listed (0.3).
+# You confirm every tier. The agent never invents or upgrades one.
+
+name: Sample Student
+degree: "B.Tech CSE (AI & ML)"
+degree_family: [btech, be, engineering, cse, computer science]
+university: Example University
+github: https://github.com/your-username    # used in outreach drafts
+grad_year: 2028
+cgpa: 8.0                        # update after each semester result
+min_stipend_inr: 20000           # below this scores 0 on stipend
+target_stipend_inr: 50000        # at or above this scores 1.0
+locations_ok: [bengaluru, bangalore, remote]
+locations_relocate: [hyderabad, pune, chennai, mumbai, delhi, gurgaon, gurugram, noida]
+availability: "summer full-time; part-time remote during semesters"
+
+# Role clusters: title keywords -> relevance. First match wins (ordered by priority).
+role_clusters:
+  - {name: ai_ml_engineer, weight: 1.0, keywords: ["machine learning", "ml ", "ai engineer", "ai/ml", "applied ai", "llm", "genai", "generative ai", "deep learning", "nlp", "agent"]}
+  - {name: agentic_ai, weight: 1.0, keywords: ["agentic", "agents", "ai agent"]}
+  - {name: swe, weight: 1.0, keywords: ["software engineer", "software development", "sde", "backend", "full stack", "full-stack", "python developer"]}
+  - {name: ai_lab_research, weight: 1.0, keywords: ["student researcher", "research intern", "research engineer"]}
+  - {name: hci_product_eng, weight: 0.8, keywords: ["ux engineer", "product engineer", "design technologist", "hci", "human-computer"]}
+  - {name: data, weight: 0.6, keywords: ["data scien", "data analyst", "data engineer", "analytics"]}
+  - {name: frontend, weight: 0.6, keywords: ["frontend", "front-end", "react", "web developer"]}
+
+# Skill aliases -> canonical skill id (lowercase). Extend as you see unknowns in `agent unknown-skills`.
+skill_aliases:
+  python: [python, python3]
+  pytorch: [pytorch, torch]
+  tensorflow: [tensorflow, keras]
+  ml: [machine learning, ml]
+  dl: [deep learning, dl, neural networks]
+  llm: [llm, llms, large language models, genai, generative ai, gpt, claude, prompt engineering]
+  rag: [rag, retrieval augmented generation, retrieval-augmented generation, vector database, embeddings]
+  agents: [agents, ai agents, agentic, langchain, langgraph, tool use, function calling]
+  evals: [evaluation, evals, llm evaluation, llm-as-a-judge, benchmarking]
+  javascript: [javascript, js, typescript, ts]
+  react: [react, react.js, reactjs, next.js, nextjs]
+  sql: [sql, postgres, postgresql, mysql, sqlite]
+  fastapi: [fastapi, flask, rest api, rest apis, apis, backend]
+  java: [java]
+  c: [c, c++, cpp]
+  dsa: [data structures, algorithms, dsa, problem solving]
+  docker: [docker, kubernetes, containers]
+  git: [git, github]
+  data_pipelines: [data pipelines, etl, data engineering, pandas, numpy]
+  cloud: [aws, gcp, azure, cloud]
+  security: [security, cybersecurity, ctf]
+
+# Evidence records. ids are referenced by every generated claim.
+evidence:
+  - {id: E1, skill: python, tier: demonstrated, artifact: "Sample data project", summary: "Built a resumable data ingestion script"}
+  - {id: E2, skill: pytorch, tier: demonstrated, artifact: "Sample ML project", summary: "Fine-tuned a small image model"}
+  - {id: E3, skill: dl, tier: demonstrated, artifact: "Sample lab project", summary: "Trained neural networks on simulated data"}
+  - {id: E4, skill: evals, tier: demonstrated, artifact: "Sample evaluation project", summary: "Built an evaluation harness for model outputs"}
+  - {id: E5, skill: llm, tier: demonstrated, artifact: "Sample evaluation project", summary: "Prompting and scoring pipelines with LLM APIs"}
+  - {id: E6, skill: agents, tier: coursework, artifact: "Sample course project", summary: "Tool-using agent prototype"}
+  - {id: E7, skill: react, tier: demonstrated, artifact: "Sample web app", summary: "Built a web platform"}
+  - {id: E8, skill: fastapi, tier: demonstrated, artifact: "Sample API project", summary: "Built a small REST service"}
+  - {id: E9, skill: dsa, tier: demonstrated, artifact: "Sample teaching role", summary: "Teaching assistant for data structures"}
+  - {id: E10, skill: python, tier: demonstrated, artifact: "Sample mentoring role", summary: "Mentored students learning Python"}
+  - {id: E11, skill: security, tier: demonstrated, artifact: "Sample club", summary: "Organised security challenges"}
+  - {id: E12, skill: sql, tier: coursework, artifact: "Coursework", summary: "SQL coursework"}
+  - {id: E13, skill: javascript, tier: demonstrated, artifact: "Sample web app", summary: "JavaScript web development"}
+  - {id: E14, skill: java, tier: coursework, artifact: "Coursework", summary: "Java coursework"}
+  - {id: E15, skill: c, tier: coursework, artifact: "Coursework", summary: "C coursework"}
+  - {id: E16, skill: data_pipelines, tier: demonstrated, artifact: "Sample data project", summary: "Data pipeline work"}
+  - {id: E17, skill: git, tier: demonstrated, artifact: "All projects", summary: "Git/GitHub for all projects"}
+
+# Resume variants. Selection = role cluster first, then skill overlap with `featured`.
+resumes:
+  - {id: ml_llm, path: ~/Documents/resume/resume_ml.pdf, clusters: [ai_ml_engineer, agentic_ai, ai_lab_research, data], featured: [E1, E2, E4, E5, E6, E16]}
+  - {id: swe, path: ~/Documents/resume/resume_swe.pdf, clusters: [swe, frontend, hci_product_eng], featured: [E7, E8, E9, E13, E1, E17]}
+
+style_guide: |
+  Plain, specific, confident. No clichés ("passionate", "esteemed"). One concrete number per paragraph where evidence has one.
+  Indian English spelling. 180-250 words for cover letters.

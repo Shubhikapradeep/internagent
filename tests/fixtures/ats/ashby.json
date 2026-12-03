@@ -1,0 +1,6 @@
+{"apiVersion": "1", "jobs": [
+  {"id": "z1", "title": "Research Engineer Intern", "location": "Bengaluru", "secondaryLocations": [{"location": "Remote"}],
+   "isRemote": true, "isListed": true, "jobUrl": "https://jobs.ashbyhq.com/acme/z1", "descriptionPlain": "Evals and post-training.",
+   "publishedAt": "2026-11-02T00:00:00Z", "compensation": {"compensationTierSummary": "INR 80K / month"}},
+  {"id": "z2", "title": "Unlisted", "isListed": false, "jobUrl": "x", "descriptionPlain": ""}
+]}

@@ -1,0 +1,26 @@
+From: LinkedIn Job Alerts <jobalerts-noreply@linkedin.com>
+To: you@example.com
+Subject: "machine learning intern": 3 new jobs in Bengaluru
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<table>
+ <tr><td>
+  <a href="https://www.linkedin.com/comm/jobs/view/4012345678/?trackingId=abc&amp;refId=xyz">Machine Learning Intern</a>
+  <p>Acme AI</p>
+  <p>Bengaluru, Karnataka, India</p>
+ </td></tr>
+ <tr><td>
+  <a href="https://www.linkedin.com/comm/jobs/view/4012345679/?trackingId=def">Software Engineer Intern - Backend</a>
+  <p>Example Payments</p>
+  <p>Bengaluru, Karnataka, India (Hybrid)</p>
+ </td></tr>
+ <tr><td>
+  <a href="https://www.linkedin.com/comm/jobs/view/4012345680/">Senior Data Scientist</a>
+  <p>BigCo</p>
+  <p>Hyderabad, Telangana, India</p>
+ </td></tr>
+ <tr><td><a href="https://www.linkedin.com/comm/jobs/search/?keywords=ml">See all jobs</a></td></tr>
+</table>
+</body></html>

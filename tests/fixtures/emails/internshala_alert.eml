@@ -1,0 +1,20 @@
+From: Internshala <student@internshala.com>
+To: you@example.com
+Subject: New internships matching your preferences
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<div class="card">
+  <a href="https://internshala.com/internship/detail/ai-ml-internship-in-bangalore-at-tinybrains1712345678?utm_source=email">AI/ML Internship</a>
+  <div>TinyBrains Labs</div>
+  <div>Bangalore</div>
+  <div>₹ 25,000 /month</div>
+</div>
+<div class="card">
+  <a href="https://internshala.com/internship/detail/work-from-home-python-development-internship-at-foo1712349999">Python Development</a>
+  <div>Foo Tech</div>
+  <div>Work From Home</div>
+  <div>₹ 10,000 /month</div>
+</div>
+</body></html>

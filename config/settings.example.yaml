@@ -1,0 +1,65 @@
+# Copy to config/settings.yaml and fill in. Never commit settings.yaml or any key file.
+
+data_dir: ~/internagent/data          # SQLite DB, backups, generated drafts
+
+llm:
+  provider: groq                      # groq (free tier, no card) | ollama | none (rules only) | anthropic | openai
+  fallback: [ollama]                  # tried in order when the provider is unreachable, rejects the key, or is out of quota;
+                                      # if none works, the run continues with rules-only extraction (no rationale)
+  model_small: openai/gpt-oss-120b    # extraction, verification
+  model_mid: openai/gpt-oss-120b      # explanations, cover letters
+  fallback_models: {ollama: "qwen2.5:3b"}
+  max_jd_chars: 10000                 # JD text sent to a model (about 3k tokens)
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY         # export it from ~/.internagent/env; never put the key in this file
+    tokens_per_minute: 8000           # free-tier limits; the agent stays under safety_margin of them
+    tokens_per_day: 200000
+    safety_margin: 0.9
+    max_output_tokens: 1500
+    reasoning_effort: low             # gpt-oss only: fewer hidden reasoning tokens counted against the limits
+    strict_models: [openai/gpt-oss-20b, openai/gpt-oss-120b]   # use strict json_schema; others use strict=false + validation retry
+    max_retries: 4                    # on HTTP 429/5xx, honouring Retry-After
+    max_retry_wait_s: 90              # a longer Retry-After means the quota is gone: fall back instead of waiting
+    request_timeout_s: 120
+  ollama:
+    base_url: http://localhost:11434
+    num_ctx: 8192                     # Ollama's default context is too small for long JDs
+    request_timeout_s: 300
+  # Only for provider anthropic/openai (paid): key variable, prices per million tokens, and a hard monthly cap.
+  api_key_env: ANTHROPIC_API_KEY
+  price_per_mtok: {}
+  monthly_cap_usd: 15.0
+
+gmail:
+  enabled: false                      # set true after running `agent gmail-auth`
+  credentials_file: ~/.internagent/gmail_credentials.json   # OAuth desktop client from Google Cloud
+  token_file: ~/.internagent/gmail_token.json
+  query: >-
+    newer_than:3d (from:jobalerts-noreply@linkedin.com OR from:jobs-noreply@linkedin.com
+    OR from:internshala.com OR from:noreply@naukri.com OR from:unstop.com OR from:wellfound.com)
+
+sheets:
+  enabled: false
+  spreadsheet_id: ""                  # the long id in your Sheet's URL
+  worksheet: "Sheet1"
+  service_account_file: ~/.internagent/sheets_service_account.json
+  map_file: config/sheet_map.yaml
+
+ats:
+  enabled: true
+  companies_file: config/companies.yaml
+
+prefilter:
+  # Stubs/ATS jobs must match one of these WHOLE WORDS in the title to be extracted (saves tokens)
+  title_include: ["intern", "interns", "internship", "internships", "trainee", "student", "graduate", "new grad", "summer"]
+  title_exclude: ["senior", "staff", "principal", "lead", "director", "sales", "marketing", "hr", "human resources", "recruiter", "recruiting", "recruitment", "talent", "payroll", "finance", "accounting", "accountant", "legal", "counsel", "paralegal", "customer support", "customer success", "administrative", "executive assistant", "people operations", "entry"]
+  # Technical and product roles only: the title must also contain one of these whole words.
+  # Roles such as HR, recruiting, payroll, finance, legal, sales and marketing never pass.
+  title_role_include: ["engineer", "engineers", "engineering", "eng", "software", "developer", "development", "sde", "swe", "sdet", "machine learning", "ml", "ai", "genai", "llm", "nlp", "deep learning", "data", "analytics", "research", "researcher", "scientist", "science", "applied", "product manager", "product management", "product", "apm", "security", "backend", "frontend", "front-end", "full stack", "full-stack", "fullstack", "platform", "infrastructure", "devops", "sre", "cloud", "mobile", "android", "ios", "web", "qa", "systems", "computer vision", "robotics", "embedded"]
+  # Any location in India passes (whole-word, case-insensitive). Empty location passes.
+  locations: ["bengaluru", "bangalore", "india", "hyderabad", "pune", "chennai", "mumbai", "delhi", "new delhi", "gurgaon", "gurugram", "noida", "kolkata", "ahmedabad", "kochi", "coimbatore", "jaipur", "chandigarh", "karnataka", "telangana", "maharashtra", "haryana", "tamil nadu", "uttar pradesh"]
+  # Remote jobs outside India pass the prefilter only when the location names no specific place
+  # other than these generic terms (so "Remote", "Remote - Worldwide" pass; "Remote, US" does not).
+  # Whether they accept applicants from India is decided later from the job description (location gate).
+  remote_open_terms: ["worldwide", "global", "globally", "anywhere", "apac", "asia", "asia pacific", "international"]

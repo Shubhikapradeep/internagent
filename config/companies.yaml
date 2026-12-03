@@ -1,0 +1,57 @@
+# Company watchlist read through public careers-page APIs (no login, no scraping).
+# Find the slug in the careers URL:
+#   greenhouse: job-boards.greenhouse.io/<slug>   -> boards-api.greenhouse.io/v1/boards/<slug>/jobs
+#   lever:      jobs.lever.co/<slug>              -> api.lever.co/v0/postings/<slug>?mode=json
+#   ashby:      jobs.ashbyhq.com/<slug>           -> api.ashbyhq.com/posting-api/job-board/<slug>
+# Verified slugs (checked against the live APIs on 2026-11-14): see entries below. Add your own targets.
+
+companies:
+  - {name: Anthropic, ats: greenhouse, slug: anthropic}
+  - {name: OpenAI, ats: ashby, slug: openai}
+  # --- Companies with Bengaluru / India internship postings seen on 2026-11-14 ---
+  - {name: Stripe, ats: greenhouse, slug: stripe}
+  - {name: Rubrik, ats: greenhouse, slug: rubrik}
+  - {name: Paytm, ats: lever, slug: paytm}
+  - {name: Sarvam AI, ats: ashby, slug: sarvam}
+  # --- India-heavy hiring, few or no intern titles right now (kept so new postings show up) ---
+  - {name: Databricks, ats: greenhouse, slug: databricks}
+  - {name: MongoDB, ats: greenhouse, slug: mongodb}
+  - {name: Okta, ats: greenhouse, slug: okta}
+  - {name: Meesho, ats: lever, slug: meesho}
+  - {name: CRED, ats: lever, slug: cred}
+  - {name: Mindtickle, ats: lever, slug: mindtickle}
+  - {name: Zeta, ats: lever, slug: zeta}
+  - {name: Groww, ats: greenhouse, slug: groww}
+  - {name: Datadog, ats: greenhouse, slug: datadog}
+  - {name: Coinbase, ats: greenhouse, slug: coinbase}
+  - {name: ClickHouse, ats: ashby, slug: clickhouse}
+  - {name: Harvey, ats: ashby, slug: harvey}
+  # --- More India-heavy engineering teams (watchlist; intern postings appear seasonally) ---
+  - {name: Glean, ats: greenhouse, slug: gleanwork}
+  - {name: Toast, ats: greenhouse, slug: toast}
+  - {name: Zscaler, ats: greenhouse, slug: zscaler}
+  - {name: Netskope, ats: greenhouse, slug: netskope}
+  - {name: Commvault, ats: greenhouse, slug: commvault}
+  - {name: Druva, ats: greenhouse, slug: druva}
+  - {name: Pure Storage, ats: greenhouse, slug: purestorage}
+  - {name: Sumo Logic, ats: greenhouse, slug: sumologic}
+  - {name: Fivetran, ats: greenhouse, slug: fivetran}
+  - {name: Anaplan, ats: greenhouse, slug: anaplan}
+  - {name: IMC Trading, ats: greenhouse, slug: imc}
+  - {name: Roblox, ats: greenhouse, slug: roblox}
+  - {name: Mixpanel, ats: greenhouse, slug: mixpanel}
+  - {name: Nium, ats: lever, slug: nium}
+  - {name: Snowflake, ats: ashby, slug: snowflake}
+  - {name: Airwallex, ats: ashby, slug: airwallex}
+  - {name: Cursor, ats: ashby, slug: cursor}
+  # --- Found 2026-11-14: HackerRank has Bangalore interns open; the rest are India-heavy watchlist entries ---
+  - {name: HackerRank, ats: greenhouse, slug: hackerrank}
+  - {name: Agoda, ats: greenhouse, slug: agoda}
+  - {name: Zenoti, ats: greenhouse, slug: zenoti}
+  - {name: Sigmoid, ats: greenhouse, slug: sigmoid}
+  - {name: Observe.AI, ats: greenhouse, slug: observeai}
+  - {name: Tekion, ats: ashby, slug: tekion}
+  - {name: Gainsight, ats: ashby, slug: gainsight}
+  - {name: Atlan, ats: ashby, slug: atlan}
+  # Pinterest (greenhouse: pinterest) lists interns only as "Remote, US", so it is not added by default.
+  # - {name: Example, ats: lever, slug: example}

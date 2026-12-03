@@ -1,0 +1,18 @@
+# Score weights (must sum to 100). Tune after week 1; `agent rescore` recomputes from stored subscores.
+role: 25
+skills: 25
+learning: 10
+experience: 10
+location: 10
+stipend: 10
+duration_type: 5
+credibility: 5
+
+priority_bands:
+  excellent: 80
+  good: 65
+  stretch: 50
+
+# Boosts / penalties applied after weighting (points)
+ppo_bonus: 5            # role states PPO / full-time conversion
+unpaid_cap: 45          # unpaid roles can't score above this
